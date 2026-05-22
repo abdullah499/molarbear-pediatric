@@ -116,11 +116,14 @@ function SiteHeader({ onBookClick, currentPage = "home" }) {
   const navItems = [
     { id: "home", label: "Home", href: "Home.html" },
     { id: "services", label: "Services", href: "Services.html" },
+    { id: "journey", label: "Journey", href: "Treatment-Journey.html", pill: true },
+    { id: "plan", label: "Plan", href: "Plan-Your-Treatment.html", pill: true },
+    { id: "smiles", label: "Smiles", href: "Smile-Gallery.html", pill: true },
+    { id: "stories", label: "Stories", href: "Patient-Stories.html", pill: true },
     { id: "about", label: "About", href: "About.html" },
     { id: "insurance", label: "Insurance", href: "Insurance.html" },
     { id: "reviews", label: "Reviews", href: "Reviews.html" },
-    { id: "blog", label: "Blog", href: "Blog.html" },
-    { id: "contact", label: "Book / Contact", href: "Contact.html" },
+    { id: "contact", label: "Contact", href: "Contact.html" },
   ];
 
   return (
@@ -128,12 +131,12 @@ function SiteHeader({ onBookClick, currentPage = "home" }) {
       {/* Top utility bar */}
       <div style={{ background: "#2A1810", color: "#FFF6E8", fontSize: 13, padding: "8px 0" }}>
         <div className="container" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-          <div style={{ display: "flex", gap: 20, alignItems: "center", opacity: 0.85, flexWrap: "wrap" }}>
-            <span>📅 Open Mon-Fri 8am-6pm · Sat 9am-2pm</span>
+          <div className="top-utility-left" style={{ display: "flex", gap: 20, alignItems: "center", opacity: 0.85, flexWrap: "wrap" }}>
+            <span>📅 Mon-Fri 8am-6pm · Sat 9am-2pm</span>
             <span style={{ opacity: 0.5 }}>·</span>
             <span>🛡️ HIPAA-compliant</span>
           </div>
-          <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+          <div className="top-utility-right" style={{ display: "flex", gap: 16, alignItems: "center" }}>
             <a href="tel:5551234386" style={{ fontFamily: "var(--font-display)", fontWeight: 600, whiteSpace: "nowrap" }}>📞 (555) 123-CHEW</a>
             <span style={{ opacity: 0.5 }}>·</span>
             <a href="Home.html#contact">Get directions →</a>
@@ -143,27 +146,40 @@ function SiteHeader({ onBookClick, currentPage = "home" }) {
 
       <header style={{
         position: "sticky", top: 0, zIndex: 50,
-        background: scrolled ? "rgba(255,246,232,0.92)" : "transparent",
-        backdropFilter: scrolled ? "blur(12px)" : "none",
-        borderBottom: scrolled ? "1px solid rgba(42,24,16,0.08)" : "1px solid transparent",
-        transition: "background 0.2s, border-color 0.2s",
+        background: scrolled ? "rgba(255,246,232,0.96)" : "transparent",
+        backdropFilter: scrolled ? "blur(12px) saturate(120%)" : "none",
+        WebkitBackdropFilter: scrolled ? "blur(12px) saturate(120%)" : "none",
+        borderBottom: scrolled ? "1px solid rgba(42,24,16,0.12)" : "1px solid transparent",
+        boxShadow: scrolled ? "0 6px 20px -12px rgba(42,24,16,0.25)" : "none",
+        transition: "background 0.2s, border-color 0.2s, box-shadow 0.2s",
       }}>
         <div className="container" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 28px" }}>
           <Logo size="md" />
 
-          <nav className="desktop-nav" style={{ display: "flex", gap: 4, alignItems: "center" }}>
-            {navItems.map((item) => (
-              <a key={item.id} href={item.href} style={{
-                padding: "10px 14px",
+          <nav className="desktop-nav" style={{ display: "flex", gap: 2, alignItems: "center" }}>
+            {navItems.map((item) => {
+              const isActive = currentPage === item.id;
+              const base = {
+                padding: "8px 11px",
                 borderRadius: 999,
                 fontWeight: 600,
-                fontSize: 15,
-                color: currentPage === item.id ? "#F4845F" : "#2A1810",
+                fontSize: 13.5,
+                letterSpacing: "-0.005em",
+                color: isActive ? "#F4845F" : "#2A1810",
                 transition: "background 0.15s",
-              }} onMouseOver={(e) => { e.currentTarget.style.background = "rgba(42,24,16,0.05)"; }} onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; }}>
-                {item.label}
-              </a>
-            ))}
+              };
+              if (item.pill) {
+                base.background = isActive ? "#F4845F" : "#FBEED4";
+                base.color = isActive ? "#fff" : "#7a3e22";
+              }
+              return (
+                <a key={item.id} href={item.href} style={base}
+                  onMouseOver={(e) => { if (!isActive && !item.pill) e.currentTarget.style.background = "rgba(42,24,16,0.05)"; if (item.pill && !isActive) e.currentTarget.style.background = "#f4e0bc"; }}
+                  onMouseOut={(e) => { if (!isActive && !item.pill) e.currentTarget.style.background = "transparent"; if (item.pill && !isActive) e.currentTarget.style.background = "#FBEED4"; }}>
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
@@ -205,9 +221,13 @@ function SiteHeader({ onBookClick, currentPage = "home" }) {
       </header>
 
       <style>{`
-        @media (max-width: 1024px) {
+        @media (max-width: 1180px) {
           .desktop-nav { display: none !important; }
           .mobile-toggle { display: grid !important; }
+        }
+        @media (max-width: 520px) {
+          .top-utility-right { display: none !important; }
+          .top-utility-left { font-size: 11px !important; gap: 10px !important; }
         }
       `}</style>
     </>
@@ -251,7 +271,7 @@ function SiteFooter({ onBookClick }) {
         </div>
 
         {/* Columns */}
-        <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr 1fr 1fr", gap: 40, paddingBottom: 48, borderBottom: "1px solid rgba(255,246,232,0.15)" }} className="footer-grid">
+        <div style={{ display: "grid", gridTemplateColumns: "1.4fr 1fr 1fr 1fr 1fr", gap: 36, paddingBottom: 48, borderBottom: "1px solid rgba(255,246,232,0.15)" }} className="footer-grid">
           <div>
             <Logo size="md" />
             <p style={{ marginTop: 20, opacity: 0.75, fontSize: 15, maxWidth: 320 }}>
@@ -273,6 +293,16 @@ function SiteFooter({ onBookClick }) {
               <a href="Services.html#service-sed">Sedation dentistry</a>
               <a href="Services.html#service-emerg">Emergency care</a>
               <a href="Services.html#service-ortho">Orthodontic referrals</a>
+            </div>
+          </div>
+
+          <div>
+            <div style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: 16, marginBottom: 16 }}>Decide with us</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 15, opacity: 0.8 }}>
+              <a href="Treatment-Journey.html">Treatment journey</a>
+              <a href="Plan-Your-Treatment.html">Plan your treatment</a>
+              <a href="Smile-Gallery.html">Before & after smiles</a>
+              <a href="Patient-Stories.html">Patient stories</a>
             </div>
           </div>
 
@@ -319,10 +349,13 @@ function SiteFooter({ onBookClick }) {
       </div>
 
       <style>{`
-        @media (max-width: 900px) {
+        @media (max-width: 1080px) {
+          .footer-grid { grid-template-columns: 1fr 1fr 1fr !important; }
+        }
+        @media (max-width: 720px) {
           .footer-grid { grid-template-columns: 1fr 1fr !important; }
         }
-        @media (max-width: 600px) {
+        @media (max-width: 480px) {
           .footer-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
@@ -331,6 +364,95 @@ function SiteFooter({ onBookClick }) {
 }
 
 // ============================================================
+// DECIDE-ON-YOUR-OWN-TIME — reusable toolkit grid
+// Numbered card grid linking to every decision tool on the site.
+// Usage: <DecideToolkit currentTool="finder" /> (optional: dims current card)
+// ============================================================
+const DECIDE_TOOLS = [
+  { id: "finder",   num: "01", meta: "2 min · interactive",  title: "Treatment Finder",  blurb: "Four questions, one recommendation. No email gate.",                    href: "Plan-Your-Treatment.html#finder",     color: "#FBEED4" },
+  { id: "calc",     num: "02", meta: "60 sec · indicative",  title: "Cost Calculator",   blurb: "Build a plan, see a transparent estimate with payment options.",       href: "Plan-Your-Treatment.html#calculator", color: "#FFE9DF" },
+  { id: "compare",  num: "03", meta: "Table · 6 columns",    title: "Compare treatments",blurb: "The most-asked treatments side by side. Time, money, longevity.",      href: "Treatment-Journey.html#compare",      color: "#E8F6F0" },
+  { id: "smiles",   num: "04", meta: "24 cases · 5 services",title: "Before · After",    blurb: "Drag the handle. Real patients, same chair, same lighting.",          href: "Smile-Gallery.html",                  color: "#F1ECFF" },
+  { id: "journey",  num: "05", meta: "6 steps · stepper",    title: "The Journey",       blurb: "Every step laid out plainly \u2014 from booking to final polish.",     href: "Treatment-Journey.html#visualizer",   color: "#FBEED4" },
+  { id: "insurance",num: "06", meta: "No PHI \u00b7 30 sec", title: "Insurance check",   blurb: "Tell us your insurer and plan. We show the typical coverage range.",   href: "Insurance.html",                      color: "#FFE9DF" },
+];
+
+function DecideToolkit({ currentTool }) {
+  return (
+    <section style={{ paddingTop: 80, paddingBottom: 80, background: "#FFF6E8", borderTop: "1px solid rgba(42,24,16,0.08)", borderBottom: "1px solid rgba(42,24,16,0.08)" }} data-screen-label="Decide toolkit">
+      <div className="container">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr auto", alignItems: "end", gap: 24, marginBottom: 44 }} className="dt-head">
+          <div style={{ maxWidth: 760 }}>
+            <div className="eyebrow">Helping patients · self-serve toolkit</div>
+            <h2 style={{ fontSize: "clamp(34px, 4.5vw, 54px)", marginTop: 10, fontFamily: "var(--font-display)", letterSpacing: "-0.02em" }}>
+              Decide on your own time.
+            </h2>
+            <p style={{ marginTop: 14, fontSize: 18, color: "#4a3326", maxWidth: 640 }}>
+              Five small tools to help you weigh a treatment quietly, in your own kitchen, before you ever pick up the phone.
+            </p>
+          </div>
+          <div style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: 1.4, textTransform: "uppercase", color: "#7a3e22", fontWeight: 700, whiteSpace: "nowrap" }}>
+            6 tools · 0 sign-ups
+          </div>
+        </div>
+
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 18 }} className="dt-grid">
+          {DECIDE_TOOLS.map((t) => {
+            const isCurrent = currentTool === t.id;
+            return (
+              <a key={t.id} href={t.href}
+                className="dt-card"
+                style={{
+                  background: t.color,
+                  border: "2.5px solid #2A1810",
+                  borderRadius: 22,
+                  padding: 26,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 12,
+                  boxShadow: "5px 5px 0 #2A1810",
+                  transition: "transform 0.12s, box-shadow 0.12s",
+                  position: "relative",
+                  minHeight: 220,
+                  opacity: isCurrent ? 0.72 : 1,
+                }}
+                onMouseOver={(e) => { e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "7px 7px 0 #2A1810"; }}
+                onMouseOut={(e) => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "5px 5px 0 #2A1810"; }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                  <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 36, color: "#2A1810", letterSpacing: "-0.02em", lineHeight: 1 }}>{t.num}</div>
+                  {isCurrent && (
+                    <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: 1.4, textTransform: "uppercase", color: "#7a3e22", background: "#fff", border: "1.5px solid #2A1810", padding: "3px 8px", borderRadius: 99, fontWeight: 700 }}>You're here</div>
+                  )}
+                </div>
+                <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: 1.4, textTransform: "uppercase", color: "#7a3e22", fontWeight: 700 }}>{t.meta}</div>
+                <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 24, lineHeight: 1.15, color: "#2A1810", marginTop: 2 }}>{t.title}</div>
+                <div style={{ fontSize: 14.5, color: "#4a3326", lineHeight: 1.45, flex: 1 }}>{t.blurb}</div>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 6, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 15, color: "#2A1810" }}>
+                  <span>Open</span>
+                  <span style={{ width: 32, height: 32, borderRadius: 99, background: "#2A1810", color: "#FFF6E8", display: "grid", placeItems: "center", fontWeight: 800 }}>→</span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <style>{`
+        @media (max-width: 980px) {
+          .dt-grid { grid-template-columns: 1fr 1fr !important; }
+        }
+        @media (max-width: 620px) {
+          .dt-head { grid-template-columns: 1fr !important; }
+          .dt-grid { grid-template-columns: 1fr !important; }
+          .dt-card { min-height: 0 !important; padding: 22px !important; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+// ============================================================
 // Export to window
 // ============================================================
-Object.assign(window, { BearMascot, Logo, SiteHeader, SiteFooter });
+Object.assign(window, { BearMascot, Logo, SiteHeader, SiteFooter, DecideToolkit });

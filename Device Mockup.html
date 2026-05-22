@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Molar Bear · Device Mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="brand.css" />
+<style>
+  html, body {
+    background: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .stage {
+    min-height: 100vh;
+    width: 100%;
+    display: grid;
+    place-items: center;
+    padding: 80px 40px;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, #FFF6E8 0%, #FBEED4 70%, #f4dcb0 100%);
+  }
+
+  .composition {
+    position: relative;
+    width: 1320px;
+    height: 760px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ------------------------------------------------------------
+     Shared device shell
+     ------------------------------------------------------------ */
+  .device {
+    position: absolute;
+    filter: drop-shadow(0 30px 50px rgba(80, 40, 10, 0.18))
+            drop-shadow(0 12px 20px rgba(80, 40, 10, 0.10));
+  }
+
+  .device iframe {
+    border: 0;
+    display: block;
+    background: var(--cream);
+    transform-origin: 0 0;
+  }
+
+  /* ------------------------------------------------------------
+     LAPTOP — centered, back layer
+     ------------------------------------------------------------ */
+  .laptop {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -54%);
+    z-index: 1;
+  }
+
+  .laptop-screen {
+    width: 880px;
+    height: 552px;
+    background: #1a0f08;
+    border-radius: 18px 18px 6px 6px;
+    padding: 22px 22px 30px 22px;
+    position: relative;
+    border: 2px solid #2a1810;
+  }
+
+  .laptop-camera {
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3a2a20;
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.4);
+  }
+
+  .laptop-viewport {
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--cream);
+    box-shadow: inset 0 0 0 1px rgba(0,0,0,0.3);
+  }
+
+  .laptop-viewport iframe {
+    /* iframe is 1440x900 logical; container is ~836x500 */
+    width: 1440px;
+    height: 900px;
+    transform: scale(0.5806); /* 836/1440 */
+  }
+
+  .laptop-base {
+    width: 1020px;
+    height: 18px;
+    background: linear-gradient(180deg, #2a1810 0%, #1a0f08 50%, #0d0704 100%);
+    margin: -2px auto 0;
+    border-radius: 0 0 14px 14px;
+    position: relative;
+  }
+  .laptop-base::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 6px;
+    background: #0a0503;
+    border-radius: 0 0 8px 8px;
+  }
+
+  /* ------------------------------------------------------------
+     TABLET — front-left
+     ------------------------------------------------------------ */
+  .tablet {
+    left: 60px;
+    top: 50%;
+    transform: translateY(-30%) rotate(-4deg);
+    z-index: 2;
+  }
+
+  .tablet-frame {
+    width: 320px;
+    height: 432px;
+    background: #1a0f08;
+    border-radius: 28px;
+    padding: 14px;
+    border: 2px solid #2a1810;
+    position: relative;
+  }
+
+  .tablet-frame::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 36px;
+    background: #3a2a20;
+    border-radius: 2px;
+  }
+
+  .tablet-viewport {
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .tablet-viewport iframe {
+    /* tablet viewport ~288x400; iframe at 820x1140 */
+    width: 820px;
+    height: 1140px;
+    transform: scale(0.3512); /* 288/820 */
+  }
+
+  /* ------------------------------------------------------------
+     PHONE — front-right
+     ------------------------------------------------------------ */
+  .phone {
+    right: 90px;
+    top: 50%;
+    transform: translateY(-22%) rotate(5deg);
+    z-index: 3;
+  }
+
+  .phone-frame {
+    width: 220px;
+    height: 450px;
+    background: #1a0f08;
+    border-radius: 38px;
+    padding: 10px;
+    border: 2px solid #2a1810;
+    position: relative;
+  }
+
+  .phone-frame::before {
+    /* dynamic island */
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 18px;
+    background: #0a0503;
+    border-radius: 999px;
+    z-index: 2;
+  }
+
+  .phone-viewport {
+    width: 100%;
+    height: 100%;
+    border-radius: 28px;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .phone-viewport iframe {
+    /* phone viewport ~200x430; iframe at 390x844 */
+    width: 390px;
+    height: 844px;
+    transform: scale(0.5128); /* 200/390 */
+  }
+
+  /* ------------------------------------------------------------
+     decorative confetti
+     ------------------------------------------------------------ */
+  .confetti {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .confetti.c1 { top: 80px; left: 80px; width: 14px; height: 14px; background: var(--coral); border-radius: 50%; }
+  .confetti.c2 { top: 140px; right: 200px; width: 18px; height: 18px; background: var(--mint); border-radius: 4px; transform: rotate(20deg); }
+  .confetti.c3 { bottom: 110px; left: 220px; width: 22px; height: 22px; background: var(--sun); border-radius: 50%; }
+  .confetti.c4 { bottom: 70px; right: 60px; width: 16px; height: 16px; background: var(--coral); border-radius: 4px; transform: rotate(-15deg); }
+  .confetti.c5 { top: 60px; right: 90px; width: 10px; height: 10px; background: var(--mint); border-radius: 50%; }
+  .confetti.c6 { top: 220px; left: 360px; width: 8px; height: 8px; background: var(--sun); border-radius: 50%; }
+
+  /* ------------------------------------------------------------
+     Tweaks (compact, bottom-right)
+     ------------------------------------------------------------ */
+  .tweaks {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    font-family: var(--font-body);
+    font-size: 13px;
+    display: none;
+    z-index: 999;
+    max-width: 240px;
+  }
+  .tweaks.visible { display: block; }
+  .tweaks h4 {
+    font-family: var(--font-display);
+    margin: 0 0 10px;
+    font-size: 14px;
+  }
+  .tweaks label {
+    display: block;
+    font-weight: 600;
+    margin-top: 8px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+  }
+  .tweaks select {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid #e5d4b7;
+    font-family: inherit;
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .tweaks-close {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    background: none;
+    border: 0;
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+
+  /* hide confetti option */
+  body.no-confetti .confetti { display: none; }
+
+  /* layout variants */
+  body.layout-row .composition { width: 1400px; height: 600px; }
+  body.layout-row .laptop      { left: 50%; transform: translate(-50%, -50%); }
+  body.layout-row .tablet      { left: 40px; top: 50%; transform: translateY(-50%) rotate(0); }
+  body.layout-row .phone       { right: 80px; top: 50%; transform: translateY(-30%) rotate(0); }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="composition" id="composition">
+
+      <span class="confetti c1"></span>
+      <span class="confetti c2"></span>
+      <span class="confetti c3"></span>
+      <span class="confetti c4"></span>
+      <span class="confetti c5"></span>
+      <span class="confetti c6"></span>
+
+      <!-- LAPTOP -->
+      <div class="device laptop">
+        <div class="laptop-screen">
+          <span class="laptop-camera"></span>
+          <div class="laptop-viewport">
+            <iframe data-device="laptop" src="Landing.html" scrolling="no" title="Molar Bear on laptop"></iframe>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+
+      <!-- TABLET -->
+      <div class="device tablet">
+        <div class="tablet-frame">
+          <div class="tablet-viewport">
+            <iframe data-device="tablet" src="Landing.html" scrolling="no" title="Molar Bear on tablet"></iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHONE -->
+      <div class="device phone">
+        <div class="phone-frame">
+          <div class="phone-viewport">
+            <iframe data-device="phone" src="Landing.html" scrolling="no" title="Molar Bear on phone"></iframe>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Tweaks panel -->
+  <div class="tweaks" id="tweaks">
+    <button class="tweaks-close" id="tweaksClose" aria-label="Close">×</button>
+    <h4>Tweaks</h4>
+
+    <label>Page shown</label>
+    <select id="pagePick">
+      <option value="Landing.html">Landing</option>
+      <option value="Home.html">Home</option>
+      <option value="About.html">About</option>
+      <option value="Services.html">Services</option>
+      <option value="Reviews.html">Reviews</option>
+      <option value="Contact.html">Contact</option>
+      <option value="Blog.html">Blog</option>
+      <option value="Insurance.html">Insurance</option>
+    </select>
+
+    <label>Layout</label>
+    <select id="layoutPick">
+      <option value="stack">Overlapped (hero)</option>
+      <option value="row">Side-by-side row</option>
+    </select>
+
+    <label>Background</label>
+    <select id="bgPick">
+      <option value="cream">Cream glow</option>
+      <option value="mint">Mint</option>
+      <option value="coral">Coral</option>
+      <option value="white">Plain white</option>
+      <option value="transparent">Transparent</option>
+    </select>
+
+    <label>Confetti</label>
+    <select id="confettiPick">
+      <option value="on">On</option>
+      <option value="off">Off</option>
+    </select>
+  </div>
+
+<script>
+  // -------- Tweaks plumbing --------
+  const tweaks = document.getElementById('tweaks');
+  const composition = document.getElementById('composition');
+
+  window.addEventListener('message', (e) => {
+    if (!e.data) return;
+    if (e.data.type === '__activate_edit_mode') tweaks.classList.add('visible');
+    if (e.data.type === '__deactivate_edit_mode') tweaks.classList.remove('visible');
+  });
+
+  // Register listener, THEN announce
+  window.parent.postMessage({type: '__edit_mode_available'}, '*');
+
+  document.getElementById('tweaksClose').addEventListener('click', () => {
+    tweaks.classList.remove('visible');
+    window.parent.postMessage({type: '__edit_mode_dismissed'}, '*');
+  });
+
+  // Page selector — swap iframe src on all three devices
+  document.getElementById('pagePick').addEventListener('change', (e) => {
+    document.querySelectorAll('iframe').forEach(f => { f.src = e.target.value; });
+  });
+
+  // Layout
+  document.getElementById('layoutPick').addEventListener('change', (e) => {
+    document.body.classList.toggle('layout-row', e.target.value === 'row');
+  });
+
+  // Background
+  const stage = document.querySelector('.stage');
+  document.getElementById('bgPick').addEventListener('change', (e) => {
+    const v = e.target.value;
+    if (v === 'cream') stage.style.background = 'radial-gradient(ellipse 80% 60% at 50% 40%, #FFF6E8 0%, #FBEED4 70%, #f4dcb0 100%)';
+    if (v === 'mint')  stage.style.background = 'radial-gradient(ellipse 80% 60% at 50% 40%, #d9f3ea 0%, #9fdcc7 100%)';
+    if (v === 'coral') stage.style.background = 'radial-gradient(ellipse 80% 60% at 50% 40%, #ffe1d4 0%, #f7b6a0 100%)';
+    if (v === 'white') stage.style.background = '#fff';
+    if (v === 'transparent') stage.style.background = 'transparent';
+  });
+
+  // Confetti
+  document.getElementById('confettiPick').addEventListener('change', (e) => {
+    document.body.classList.toggle('no-confetti', e.target.value === 'off');
+  });
+</script>
+</body>
+</html>

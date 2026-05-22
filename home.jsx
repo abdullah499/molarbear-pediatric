@@ -1,4 +1,4 @@
-/* global React, ReactDOM, SiteHeader, SiteFooter, BookingModal, Hero, TrustStrip, Services, WhyUs, Team, InsuranceChecker, FirstVisit, Reviews, Locations, FAQ, BlogPreview */
+/* global React, ReactDOM, SiteHeader, SiteFooter, BookingModal, Hero, TrustStrip, Services, WhyUs, Team, InsuranceChecker, FirstVisit, Reviews, Locations, FAQ, BlogPreview, DecideToolkit */
 const { useState } = React;
 
 function HomePage() {
@@ -14,6 +14,7 @@ function HomePage() {
         <WhyUs />
         <Team />
         <FirstVisit />
+        <DecideToolkit />
         <InsuranceChecker />
         <Reviews />
         <Locations />
